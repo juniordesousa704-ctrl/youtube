@@ -26,9 +26,8 @@ function exibirTextoNaTela(tag, texto) {
     campo.innerHTML = texto;
 
     //  proteção da voz
-    if (typeof responsiveVoice !== 'undefined') {
-        responsiveVoice.speak(texto, 'Brazilian Portuguese Female', { rate: 1.2 });
-    }
+    responsiveVoice.speak(texto, 'Brazilian Portuguese Female', { rate: 1.2 });
+    
 }
 
 function exibirMensagensInicial(){
