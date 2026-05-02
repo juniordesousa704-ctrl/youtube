@@ -76,5 +76,4 @@ function reiniciarJogo(){
     document.getElementById('reiniciar').setAttribute('disabled', true);
 }
 
-// 🔥 evento correto
 document.getElementById('reiniciar').addEventListener('click', reiniciarJogo);
