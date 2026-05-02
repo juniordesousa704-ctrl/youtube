@@ -26,7 +26,14 @@ function exibirTextoNaTela(tag, texto) {
     campo.innerHTML = texto;
 
     //  proteção da voz
-    responsiveVoice.speak(texto, 'Brazilian Portuguese Female', { rate: 1.2 });
+    if ('speechSynthesis' in window) {
+        let utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'pt-BR'; 
+        utterance.rate = 1.2; 
+        window.speechSynthesis.speak(utterance); 
+    } else {
+        console.log("Web Speech API não suportada neste navegador.");
+    }
     
 }
 
@@ -52,9 +59,9 @@ function verificarChute() {
 
     } else {
         if (chute > numeroSecreto) {
-            exibirTextoNaTela('p', 'O número secreto é menor ⬇');
+            exibirTextoNaTela('p', 'O número secreto é menor ');
         } else {
-            exibirTextoNaTela('p', 'O número secreto é maior ⬆');
+            exibirTextoNaTela('p', 'O número secreto é maior ');
         }
 
         tentativas++;
